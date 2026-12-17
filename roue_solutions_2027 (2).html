@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roue des solutions 2027 · MEDIAPOSTE</title>
+<style>
+:root{--blue:#003DA6;--navy:#001B4D;--red:#E60000;--bg:#F4F7FC}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Inter,Arial,sans-serif;color:#0B1B3F;min-height:100vh;
+background:radial-gradient(1200px 700px at 20% -10%,#DCE7FB 0%,transparent 60%),radial-gradient(900px 600px at 110% 110%,#FFE1E1 0%,transparent 55%),var(--bg)}
+header{display:flex;align-items:center;justify-content:space-between;padding:22px 40px}
+.brand{display:flex;align-items:center;gap:14px}
+.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--red),#FF5A5A);box-shadow:0 8px 20px rgba(230,0,0,.3)}
+h1{margin:0;font-size:26px;letter-spacing:-.5px;color:var(--navy)}h1 b{color:var(--red)}
+.sub{font-size:13px;color:#5B6B8C;margin-top:2px}
+.tag{font-size:12px;padding:6px 12px;border-radius:999px;background:#fff;border:1px solid #DCE4F3;color:#5B6B8C}
+main{display:flex;flex-wrap:wrap;gap:28px;padding:0 40px 40px;justify-content:center;align-items:center}
+#stage{position:relative;width:700px;height:700px;max-width:100%}
+#lines{position:absolute;inset:0;width:100%;height:100%}
+#lines line{stroke:#C9D6F0;stroke-width:1.5;stroke-dasharray:4 6}
+#lines line.on{stroke:var(--red);stroke-width:2.5;stroke-dasharray:none}
+.ring{position:absolute;left:50%;top:50%;border-radius:50%;transform:translate(-50%,-50%)}
+.r1{width:610px;height:610px;border:1.5px dashed #BFD0F0;animation:spin 90s linear infinite}
+.r2{width:330px;height:330px;background:radial-gradient(circle,#fff 40%,#EEF3FD 100%);box-shadow:0 20px 60px rgba(0,61,166,.12)}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+#center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:190px;height:190px;border-radius:50%;
+background:linear-gradient(145deg,var(--blue),var(--navy));color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;
+text-align:center;cursor:pointer;box-shadow:0 18px 40px rgba(0,61,166,.4);transition:.25s;font-weight:700;line-height:1.2;padding:16px}
+#center small{font-weight:400;font-size:11px;opacity:.8;margin-top:6px}
+#center .ic{font-size:34px;margin-bottom:6px}
+#center:hover,#center.sel{transform:translate(-50%,-50%) scale(1.07);box-shadow:0 0 0 8px rgba(230,0,0,.18),0 18px 40px rgba(0,61,166,.4)}
+.node{position:absolute;width:112px;transform:translate(-50%,-50%);text-align:center;cursor:pointer;transition:.25s;animation:pop .6s both}
+@keyframes pop{from{opacity:0;transform:translate(-50%,-50%) scale(.6)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+.node .badge{width:64px;height:64px;margin:0 auto 6px;border-radius:20px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:28px;
+box-shadow:0 8px 22px rgba(0,27,77,.12);border:1.5px solid #E3EAF8;transition:.25s}
+.node span{display:block;font-size:12.5px;font-weight:600;line-height:1.2;color:#1B2B52}
+.node:hover .badge{transform:translateY(-4px) scale(1.08);border-color:var(--red)}
+.node.sel .badge{background:linear-gradient(145deg,var(--red),#FF4D4D);border-color:transparent;transform:scale(1.15);box-shadow:0 12px 26px rgba(230,0,0,.4);filter:none}
+.node.sel span{color:var(--red);font-weight:700}
+#panel{width:380px;max-width:100%;min-height:440px;border-radius:26px;padding:28px;background:rgba(255,255,255,.75);backdrop-filter:blur(14px);
+border:1px solid #E3EAF8;box-shadow:0 24px 60px rgba(0,27,77,.12)}
+#panel .ph{font-size:46px}
+.cat{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--red);background:#FFECEC;padding:5px 10px;border-radius:999px}
+#panel h2{margin:12px 0 8px;font-size:26px;letter-spacing:-.5px;color:var(--navy)}
+#panel p{color:#33415F;line-height:1.55;font-size:14.5px;margin:0 0 12px}
+#panel ul{list-style:none;padding:0;margin:0 0 14px}
+#panel li{position:relative;padding:8px 12px 8px 34px;margin-bottom:8px;border-radius:12px;background:#F1F5FD;font-size:13.5px;color:#1B2B52}
+#panel li:before{content:"✓";position:absolute;left:11px;top:7px;color:#fff;background:var(--blue);width:18px;height:18px;border-radius:50%;font-size:11px;display:flex;align-items:center;justify-content:center}
+.btn{display:inline-flex;align-items:center;gap:6px;margin:4px 6px 0 0;padding:10px 16px;border-radius:999px;background:linear-gradient(135deg,var(--blue),#1F63D8);color:#fff;font-size:13px;font-weight:600;text-decoration:none;box-shadow:0 8px 18px rgba(0,61,166,.3);transition:.2s}
+.btn:hover{transform:translateY(-2px)}
+.doc{margin-top:14px;font-size:12px;color:#7C8AA8}
+.fade{animation:fade .35s}@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+footer{text-align:center;color:#8A98B5;font-size:12px;padding-bottom:16px}
+@media(max-width:1100px){#stage{transform:scale(.8);margin:-70px}}
+</style></head><body>
+<header>
+ <div class="brand"><div class="logo"></div><div><h1>Roue des solutions <b>2027</b></h1><div class="sub">MEDIAPOSTE · Cliquez sur une solution pour la découvrir</div></div></div>
+ <div class="tag">C2-Restreint</div>
+</header>
+<main>
+ <div id="stage">
+  <svg id="lines" viewBox="0 0 700 700"></svg>
+  <div class="ring r1"></div><div class="ring r2"></div>
+  <div id="center"><div class="ic">🗺️</div>Géomarketing<br>et data<small>Carto · Mediapilot</small></div>
+ </div>
+ <div id="panel"><div class="ph">🎯</div><h2>Choisissez une solution</h2><p>Découvrez ses bénéfices, ses points clés et les documents associés.</p></div>
+</main>
+<footer>C2-Restreint</footer>
+<script>
+/* LIENS : renseigner l'URL de chaque ressource (bibliothèque MEDIAPOSTE). Un bouton n'apparaît que si l'URL est remplie. */
+const LIENS={
+ "geo":[{t:"Présentation client Carto",u:""}],
+ "courrier":[{t:"Présentation client Attitude Conso",u:""}],
+ "catalogue":[{t:"Présentation client Smart Catalogue",u:""}],
+ "landing":[{t:"Exemple de landing page",u:""}],
+ "jeu":[{t:"Exemple de jeu en ligne Kimple",u:""}],
+ "social":[{t:"Présentation client Facebook Ads",u:""}],
+ "display":[{t:"Présentation client Géodisplay",u:""}],
+ "email":[{t:"Présentation client Geomail",u:""}],
+ "dooh":[{t:"Présentation client DOOH + Géodisplay",u:""}],
+ "tv":[{t:"Présentation CTV",u:""}],
+ "sms":[{t:"Présentation client SMS'n go",u:""}],
+ "anim":[{t:"Présentation client Rosetta",u:""}],
+ "event":[{t:"Présentation client Promodays",u:""}],
+ "ip":[{t:"Présentation client IP Précision",u:""}]
+};
+const S=[
+["courrier","Courrier adressé","Attitude Conso · Cap mailing","Développer les ventes et fidéliser les clients, sur fichier client ou de prospection.",["Campagne courrier clé en main et éco-responsable","Ciblage socio-démographique et géographique"],"PREZ CLIENT_ATTITUDE CONSO_V1","✉️"],
+["catalogue","Catalogue digital","Smart Catalogue","Adapter les supports aux consommateurs qui digitalisent leur parcours d'achat.",["Sécuriser et renforcer le drive to store","Optimiser le retour des actions promotionnelles"],"PREZ CLIENT_SMARTCATALOGUE_V1.2","📱"],
+["landing","Landing page","Landing page médiatisée","Obtenir des leads qualifiés grâce à un formulaire médiatisé sur Facebook, Instagram et display.",["Générer des contacts qualifiés","Relayer une opération sur le digital"],"Catalogue produit bénéfices & délais de com","🧲"],
+["jeu","Jeu en ligne","Kimple","Jeu en ligne pour recruter de nouveaux clients et booster la livraison à domicile.",["Augmenter les souscriptions à la carte de fidélité","Drive to store / to web"],"Brief client (hors catalogue)","🎰"],
+["social","Réseaux sociaux","Facebook Ads · Réseaux sociaux sur-mesure","Toucher une audience digitale et développer sa présence sur une zone géographique donnée.",["Cibler des centres d'intérêt précis","Bilan de campagne en fin d'opération"],"PREZ CLIENT_FACEBOOK_V1","💬"],
+["display","Display / Web push","Géodisplay · Bannières · Web push","Être présent sur les applications mobiles à forte audience et inciter au déplacement en magasin.",["Multiplier les points de contact","Coupler web push et réseaux sociaux"],"PREZ CLIENT_GEODISPLAY_V1","🔔"],
+["email","Email","Geomail","Campagnes d'emailing ciblées et géolocalisées, de la location au routage.",["Gagner du temps avec une campagne clé en main","Optimiser le budget en routant moins de contacts"],"Catalogue produit bénéfices & délais de com","📧"],
+["dooh","DOOH","DOOH + Géodisplay","Être visible sur les écrans de la ville, avec surpression en Géodisplay sur mobile.",["Présence continue sur le parcours client","Visibilité sur la zone de chalandise"],"Catalogue produit bénéfices & délais de com","🏙️"],
+["tv","TV connectée","CTV","Gagner en notoriété sur la zone grâce à un spot sur la TV connectée.",["Média de confiance, touche aussi les moins digitaux","Soutenir commandes et trafic en magasin"],"Brief client (hors catalogue)","📺"],
+["sms","SMS / RCS","SMS'n go · RCS","Annoncer une offre au bon moment, avec un ciblage fin dédoublonné avec le fichier client.",["Attirer de nouveaux clients et fidéliser","RCS : messagerie enrichie plus engageante"],"PREZ CLIENT_SMS N GO_V1","📲"],
+["anim","Animation en magasin","Offre trafic en PDV · Rosetta","Collecter de la data grâce à l'animation du point de vente et stimuler les ventes.",["Expérience ludique, données opt-in","Augmenter le taux de conversion"],"PREZ CLIENT_ROSETTA_V1","🛒"],
+["event","Print événementiel","Promodays · Promofolio · Show Up","Générer du trafic en magasin sur toute la durée de l'opération, avec des offres ciblées.",["Générer de la récurrence de trafic","Support conservé dans les foyers"],"PREZ CLIENT_PROMODAYS_V1","🎟️"],
+["ip","Imprimé publicitaire","IP Précision","Ne communiquer qu'aux consommateurs les plus réceptifs.",["Créer du trafic en point de vente ou sur site","Optimiser le budget de communication"],"Catalogue produit bénéfices & délais de com","📰"]
+];
+const GEO={k:"geo",n:"Géomarketing et data",p:"Carto · Mediapilot",d:"Optimiser le budget grâce à une meilleure connaissance des clients et prospects, et améliorer la stratégie de communication en local.",b:["Identifier les zones à prospecter ou à fidéliser","Coordonner les campagnes des points de vente"],doc:"Fiche produit Carto",i:"🗺️"};
+const stage=document.getElementById("stage"),panel=document.getElementById("panel"),lines=document.getElementById("lines"),NS="http://www.w3.org/2000/svg",n=S.length,CX=350,CY=350,R=270;
+function show(o,el,ln){
+ document.querySelectorAll(".node,#center").forEach(e=>e.classList.remove("sel"));
+ document.querySelectorAll("#lines line").forEach(e=>e.classList.remove("on"));
+ el.classList.add("sel");if(ln)ln.classList.add("on");
+ const L=(LIENS[o.k]||[]).filter(l=>l.u);
+ panel.innerHTML=`<div class="fade"><div class="ph">${o.i}</div><span class="cat">${o.p}</span><h2>${o.n}</h2><p>${o.d}</p><ul>${o.b.map(x=>`<li>${x}</li>`).join("")}</ul>`+
+ (L.length?L.map(l=>`<a class="btn" target="_blank" rel="noopener" href="${l.u}">↗ ${l.t}</a>`).join(""):`<div class="doc">🔗 Lien à renseigner dans la bibliothèque.</div>`)+`<div class="doc">Source : ${o.doc}</div></div>`;
+}
+S.forEach((s,i)=>{
+ const a=(-90+i*360/n)*Math.PI/180,x=CX+R*Math.cos(a),y=CY+R*Math.sin(a);
+ const ln=document.createElementNS(NS,"line");ln.setAttribute("x1",CX);ln.setAttribute("y1",CY);ln.setAttribute("x2",x);ln.setAttribute("y2",y);lines.appendChild(ln);
+ const d=document.createElement("div");d.className="node";d.style.left=(x/700*100)+"%";d.style.top=(y/700*100)+"%";d.style.animationDelay=(i*.05)+"s";
+ d.innerHTML=`<div class="badge">${s[6]}</div><span>${s[1]}</span>`;
+ const o={k:s[0],n:s[1],p:s[2],d:s[3],b:s[4],doc:s[5],i:s[6]};
+ d.onclick=()=>show(o,d,ln);stage.appendChild(d);
+});
+const c=document.getElementById("center");c.onclick=()=>show({k:GEO.k,n:GEO.n,p:GEO.p,d:GEO.d,b:GEO.b,doc:GEO.doc,i:GEO.i},c,null);
+</script></body></html>
